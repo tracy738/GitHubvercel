@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome Mam Jamaica</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;900&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter', sans-serif;
+}
+
+body{
+    background:#0f0f14;
+    overflow-x:hidden;
+    padding:40px 20px;
+}
+
+/* Background Glow */
+body::before{
+    content:"";
+    position:fixed;
+    width:600px;
+    height:600px;
+    background:radial-gradient(circle,#6c63ff55,transparent 70%);
+    animation:moveGlow 8s infinite alternate ease-in-out;
+}
+
+body::after{
+    content:"";
+    position:fixed;
+    width:500px;
+    height:500px;
+    background:radial-gradient(circle,#00f7ff44,transparent 70%);
+    animation:moveGlow2 10s infinite alternate ease-in-out;
+}
+
+@keyframes moveGlow{
+    from{transform:translate(-200px,-200px);}
+    to{transform:translate(200px,150px);}
+}
+
+@keyframes moveGlow2{
+    from{transform:translate(300px,200px);}
+    to{transform:translate(-150px,-100px);}
+}
+
+/* Card */
+.card{
+    max-width:900px;
+    margin:auto;
+    padding:40px;
+    border-radius:24px;
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(25px);
+    border:1px solid rgba(255,255,255,0.08);
+    text-align:center;
+    transition:opacity 0.7s ease, transform 0.7s ease;
+}
+
+.fade-out{
+    opacity:0;
+    transform:translateY(-20px);
+}
+
+.title{
+    font-size:42px;
+    font-weight:900;
+    background:linear-gradient(90deg,#6c63ff,#00f7ff,#ff00c8);
+    background-size:200%;
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    animation:gradientMove 5s linear infinite;
+    margin-bottom:25px;
+}
+
+@keyframes gradientMove{
+    0%{background-position:0%}
+    100%{background-position:200%}
+}
+
+.subtitle{
+    font-size:20px;
+    color:#dcdcdc;
+    line-height:1.7;
+    margin-bottom:30px;
+}
+
+.preview{
+    margin-top:25px;
+    width:100%;
+    height:auto;
+    border-radius:20px;
+    box-shadow:0 0 30px #6c63ff55;
+}
+
+.next-btn{
+    margin-top:30px;
+    padding:14px 35px;
+    border-radius:50px;
+    border:none;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    background:linear-gradient(90deg,#6c63ff,#00f7ff);
+    color:white;
+    transition:0.3s;
+}
+
+.next-btn:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 20px #00f7ff80;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+    <div class="title">HELLO MAM JAMAICA </div>
+    <div class="subtitle">
+        Welcome back again. I keep my promise  <br><br>
+        Today I will tutor you how to use 
+        <strong style="color:#00f7ff;">Vercel.app</strong> 
+        and 
+        <strong style="color:#00f7ff;">GitHub</strong>.
+    </div>
+    <button class="next-btn" onclick="nextPage()">Next</button>
+</div>
+
+<script>
+let step = 0;
+
+function nextPage(){
+    const card = document.getElementById("card");
+    card.classList.add("fade-out");
+
+    setTimeout(() => {
+
+        if(step === 0){
+            card.innerHTML = `
+                <div class="title">STEP 1</div>
+                <div class="subtitle">
+                    So first of all mam you need to go and search in Chrome <br><br>
+                    <strong style="color:#00f7ff;">"GitHub"</strong> <br><br>
+                    You should see this 
+                </div>
+                <img src="https://raw.githubusercontent.com/tracy738/Github.jpg/main/github.jpg" class="preview">
+                <button class="next-btn" onclick="nextPage()">Next</button>
+            `;
+            step = 1;
+        }
+
+        else if(step === 1){
+            card.innerHTML = `
+                <div class="title">STEP 2</div>
+                <div class="subtitle">
+                    Now mam click it and you will going to sign up <br><br>
+                    Or just use the Google account 
+                </div>
+                <img src="https://raw.githubusercontent.com/tracy738/Github2/main/github2.png" class="preview">
+                <button class="next-btn" onclick="nextPage()">Next</button>
+            `;
+            step = 2;
+        }
+
+        else if(step === 2){
+            card.innerHTML = `
+                <div class="title">STEP 3</div>
+                <div class="subtitle">
+                    After you log in you should see this mam <br><br>
+                    This is the <strong style="color:#00f7ff;">Home Tab</strong> 
+                </div>
+                <img src="https://raw.githubusercontent.com/tracy738/Github3/main/github3.png" class="preview">
+                <button class="next-btn" onclick="nextPage()">Finish</button>
+            `;
+            step = 3;
+        }
+
+        else if(step === 3){
+            card.innerHTML = `
+                <div class="title"> CONGRATULATIONS </div>
+                <div class="subtitle" style="font-size:22px;">
+                    YOU COMPLETED MAKING ACCOUNT IN GITHUB !
+                </div>
+                <button class="next-btn" onclick="nextPage()">Next</button>
+            `;
+            step = 4;
+        }
+
+        else if(step === 4){
+            card.innerHTML = `
+                <div class="title">STEP 4</div>
+                <div class="subtitle">
+                    Now let's move to how to login in <strong style="color:#00f7ff;">Vercel</strong> <br><br>
+                    First of all mam please click this  <br><br>
+
+                    <a href="https://vercel.com" target="_blank" 
+                       style="color:#00f7ff; font-weight:600; text-decoration:none;">
+                       https://vercel.com
+                    </a>
+
+                    <br><br>
+                    And you will see this Vercel login page  <br>
+                    Just login there.
+                </div>
+
+                <img src="https://raw.githubusercontent.com/tracy738/Github4/main/github4.png" class="preview">
+
+                <button class="next-btn" onclick="nextPage()">Next</button>
+            `;
+            step = 5;
+        }
+
+        else if(step === 5){
+            card.innerHTML = `
+                <div class="title">STEP 5</div>
+                <div class="subtitle">
+                    After you log in mam you will see this 
+                </div>
+
+                <img src="https://raw.githubusercontent.com/tracy738/GitHub5/main/github5.png" class="preview">
+
+                <button class="next-btn" onclick="nextPage()">Next</button>
+            `;
+            step = 6;
+        }
+
+        else if(step === 6){
+    card.innerHTML = `
+        <div class="title"> AWESOME </div>
+        <div class="subtitle" style="font-size:24px;">
+            NICE MAM VERCEL APP LOGIN IS COMPLETED 
+        </div>
+
+        <button class="next-btn" onclick="nextPage()">Next</button>
+    `;
+    step = 7;
+}
+
+else if(step === 7){
+    card.innerHTML = `
+        <div class="title">STEP 6</div>
+        <div class="subtitle">
+            Now mam let's go to scripting HTML (in basic way). <br><br>
+
+            First of all mam you will need 
+            <strong style="color:#00f7ff;">Visual Studio Code</strong> 
+            or any app where you can write HTML. <br><br>
+
+            If using mobile, I recommend using 
+            <strong style="color:#00f7ff;">QuickEdit App</strong>.
+        </div>
+
+        <img src="https://i.imgur.com/wm201QH.png" class="preview">
+
+        <button class="next-btn" onclick="nextPage()">Next</button>
+    `;
+    step = 8;
+}
+
+else if(step === 8){
+    card.innerHTML = `
+        <div class="title">STEP 7</div>
+        <div class="subtitle">
+            Now mam this is the HTML coding (super basic). <br><br>
+
+            Since I don't want my mam to struggle,  
+            this is what I recommend to use 
+        </div>
+
+        <img src="https://i.postimg.cc/7YHR17vN/github7.png" class="preview">
+
+        <button class="next-btn" onclick="nextPage()">Next</button>
+    `;
+    step = 9;
+}
+
+else if(step === 9){
+    card.innerHTML = `
+        <div class="title">STEP 8</div>
+        <div class="subtitle">
+            Now mam ask ChatGPT this 
+        </div>
+
+        <img src="https://i.postimg.cc/cJBYcKGj/github8.png" class="preview">
+
+        <button class="next-btn" onclick="nextPage()">Finish</button>
+    `;
+    step = 10;
+}
+
+else if(step === 10){
+    card.innerHTML = `
+        <div class="title">STEP 9</div>
+        <div class="subtitle">
+            Now mam if ChatGPT gives the code, <br><br>
+
+            Go to <strong style="color:#00f7ff;">Visual Studio Code (for PC)</strong> <br>
+            or if mobile, use <strong style="color:#00f7ff;">QuickEdit</strong>. <br><br>
+
+            This is how QuickEdit looks 
+        </div>
+
+        <img src="https://i.postimg.cc/sgVhKYs9/github9.png" class="preview">
+
+        <button class="next-btn" onclick="nextPage()">Next</button>
+    `;
+    step = 11;
+}
+
+else if(step === 11){
+    card.innerHTML = `
+        <div class="title">STEP 10</div>
+        <div class="subtitle">
+            Mam, notice the 8th icon at the bottom  <br>
+            Click it and this will appear.
+        </div>
+
+        <img src="https://i.postimg.cc/44Q4PryT/github10.png" class="preview">
+
+        <button class="next-btn" onclick="nextPage()">Next</button>
+    `;
+    step = 12;
+}
+
+else if(step === 12){
+    card.innerHTML = `
+        <div class="title">STEP 11</div>
+        <div class="subtitle">
+            Mam, you see the <strong style="color:#00f7ff;">"txt"</strong>? <br><br>
+
+            You can change it to anything you want like: <br><br>
+
+            • html <br>
+            • javascript <br>
+            • lua <br><br>
+
+            Just rename the file extension 
+        </div>
+
+        <button class="next-btn" onclick="nextPage()">Finish</button>
+    `;
+    step = 13;
+}
+
+else if(step === 13){
+    card.innerHTML = `
+        <div class="title">STEP 12</div>
+        <div class="subtitle">
+            Now mam if you want to preview your HTML code, <br><br>
+
+            You just need to change the name of the file 
+            (in QuickEdit) like this 
+        </div>
+
+        <img src="https://i.postimg.cc/yNpp76Lz/github11.png" class="preview">
+
+        <button class="next-btn" onclick="nextPage()">Next</button>
+    `;
+    step = 14;
+}
+
+else if(step === 14){
+    card.innerHTML = `
+        <div class="title">STEP 13</div>
+        <div class="subtitle">
+            After renaming mam, look at the very bottom 
+        </div>
+
+        <img src="https://i.postimg.cc/3NmtjXYR/github12.png" class="preview">
+
+        <button class="next-btn" onclick="nextPage()">Next</button>
+    `;
+    step = 15;
+}
+
+else if(step === 15){
+    card.innerHTML = `
+        <div class="title">STEP 14</div>
+        <div class="subtitle">
+            If you click that, it will preview your HTML script  <br><br>
+
+             It will NOT work for JavaScript, Lua, CSS, etc. <br><br>
+
+            If you want to run other languages, <br>
+            just change the file extension like: <br><br>
+
+            • .html <br>
+            • .js <br>
+            • .lua <br><br>
+
+            Change it depending on what you are building.
+        </div>
+
+        <button class="next-btn" onclick="nextPage()">Finish</button>
+    `;
+    step = 16;
+}
+
+  else if(step === 16){
+    card.innerHTML = `
+        <div class="title">STEP 15</div>
+        <div class="subtitle">
+            Now mam install this. <br><br>
+
+            You will need this later 
+        </div>
+
+        <img src="https://i.postimg.cc/8zRVkvvV/14.png" class="preview">
+
+        <button class="next-btn" onclick="nextPage()">Next</button>
+    `;
+    step = 17;
+}
+
+else if(step === 17){
+    card.innerHTML = `
+        <div class="title">STEP 16</div>
+        <div class="subtitle">
+            After you install mam, you will see this 
+        </div>
+
+        <img src="https://i.postimg.cc/tJZLKnbS/15.png" class="preview">
+
+        <button class="next-btn" onclick="nextPage()">Next</button>
+    `;
+    step = 18;
+}
+
+else if(step === 18){
+    card.innerHTML = `
+        <div class="title">STEP 17</div>
+        <div class="subtitle">
+            Mam just click the search button  <br><br>
+
+            Then enter this 
+        </div>
+
+        <img src="https://i.postimg.cc/4dqJHgNj/16.png" class="preview">
+
+        <button class="next-btn" onclick="nextPage()">Finish</button>
+    `;
+    step = 19;
+}
+
+else if(step === 19){
+    card.innerHTML = `
+        <div class="title">STEP 18</div>
+        <div class="subtitle">
+            Now mam go to GitHub.com again. <br><br>
+
+            Do you see the three-line icon ()? <br>
+            Click it and find the tab named 
+            <strong style="color:#00f7ff;">Repositories</strong>. <br><br>
+
+            Then click it mam and you will see this 
+        </div>
+
+        <img src="https://i.postimg.cc/Y2v65zcN/github17.png" class="preview">
+
+        <button class="next-btn" onclick="nextPage()">Next</button>
+    `;
+    step = 20;
+}
+
+else if(step === 20){
+    card.innerHTML = `
+        <div class="title">STEP 19</div>
+        <div class="subtitle">
+            Customize the repository name and description mam. <br><br>
+
+            You can set it to <strong style="color:#00f7ff;">Public</strong> 
+            or <strong style="color:#00f7ff;">Private</strong>. <br><br>
+
+            Leave the rest blank and click 
+            <strong style="color:#00f7ff;">Create Repository</strong>.
+        </div>
+
+        <button class="next-btn" onclick="nextPage()">Next</button>
+    `;
+    step = 21;
+}
+
+else if(step === 21){
+    card.innerHTML = `
+        <div class="title">STEP 20</div>
+        <div class="subtitle">
+            After clicking Create Repository mam, <br>
+            find <strong style="color:#00f7ff;">"uploading existing files"</strong> 
+            and click it. <br><br>
+
+            It will show this 
+        </div>
+
+        <img src="https://i.postimg.cc/9Mr9jCnL/Git-Hub18.png" class="preview">
+
+        <button class="next-btn" onclick="nextPage()">Next</button>
+    `;
+    step = 22;
+}
+
+else if(step === 22){
+    card.innerHTML = `
+        <div class="title">STEP 21</div>
+        <div class="subtitle">
+            Mam, find <strong style="color:#00f7ff;">ZArchiver</strong>. <br><br>
+
+            If you can’t find it, click 
+            <strong style="color:#00f7ff;">Photos and Videos</strong> 
+            and it will take you there. <br><br>
+
+            Search for <strong style="color:#00f7ff;">index.html</strong> 
+            and select it. <br><br>
+
+            When it uploads, you will see: <br><br>
+
+            <strong>Files via upload</strong>  type: X <br>
+            <strong>Optional description</strong>  type: X <br><br>
+
+            Then click <strong style="color:#00f7ff;">Commit changes</strong>.
+        </div>
+
+        <button class="next-btn" onclick="nextPage()">Finish</button>
+    `;
+    step = 23;
+}
+
+ else if(step === 23){
+    card.innerHTML = `
+        <div class="title">STEP 22</div>
+        <div class="subtitle">
+            Now mam go to <strong style="color:#00f7ff;">vercel.app</strong>. <br><br>
+
+            Do you see the <strong style="color:#00f7ff;">+ button</strong>? <br>
+            Click it and select <strong>Project</strong>. <br><br>
+
+            It will ask which provider: <br><br>
+
+            • GitHub (click this) <br>
+            • GitLab <br>
+            • Etc.
+        </div>
+
+        <button class="next-btn" onclick="nextPage()">Next</button>
+    `;
+    step = 24;
+}
+
+else if(step === 24){
+    card.innerHTML = `
+        <div class="title">STEP 23</div>
+        <div class="subtitle">
+            Click <strong style="color:#00f7ff;">GitHub</strong>. <br><br>
+
+            It may ask you to enter your email and confirm it. <br><br>
+
+            After confirming, it will show something like this 
+        </div>
+
+        <img src="https://i.postimg.cc/nrdcVD9g/Github20.png" class="preview">
+
+        <button class="next-btn" onclick="nextPage()">Next</button>
+    `;
+    step = 25;
+}
+
+else if(step === 25){
+    card.innerHTML = `
+        <div class="title">STEP 24</div>
+        <div class="subtitle">
+            Mam, just click <strong style="color:#00f7ff;">Import</strong> 
+            on the repository you created. <br><br>
+
+            Then this will show 
+        </div>
+
+        <img src="https://i.postimg.cc/bN7fxgPr/github21.png" class="preview">
+
+        <button class="next-btn" onclick="nextPage()">Next</button>
+    `;
+    step = 26;
+}
+
+else if(step === 26){
+    card.innerHTML = `
+        <div class="title">STEP 25</div>
+        <div class="subtitle">
+            Select your project name mam. <br><br>
+
+            Leave everything else blank and click 
+            <strong style="color:#00f7ff;">Deploy</strong>. <br><br>
+
+            After deploying, you will see this 
+        </div>
+
+        <img src="https://i.postimg.cc/hP6cCgL9/github22.png" class="preview">
+
+        <button class="next-btn" onclick="nextPage()">Finish</button>
+    `;
+    step = 27;
+}
+
+else if(step === 27){
+    card.innerHTML = `
+        <div class="title"> WEBSITE DEPLOYED </div>
+        <div class="subtitle" style="font-size:20px;">
+            This is your created website mam  <br><br>
+
+            It will ask you to go to Dashboard. <br>
+            Click it and you will get your website link. <br><br>
+
+             If it shows error, make sure your file name is 
+            <strong style="color:#00f7ff;">index.html</strong>.
+        </div>
+    `;
+}
+
+     card.classList.remove("fade-out");
+
+    }, 700);
+}
+</script>
+
+</body>
+</html>
